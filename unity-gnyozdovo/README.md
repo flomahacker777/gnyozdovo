@@ -11,3 +11,7 @@ This project has not been opened, compiled or rendered in Unity. No Unity APK ex
 In the editor use Gnezdovo → Generate two reference zones, then inspect the scene. The Bake reference lighting command performs a real Unity bake. Game CI requests a bake before export. Neither bake has run in this workspace.
 
 The downloaded assets are included locally. FBX materials require URP inspection. Canopies use cards rendered from the CC0 source tree. Near LOD includes the trunk and three cards, medium uses three cards, distant uses a single card. Species fidelity and card orientation require visual review. Addressables is a pinned dependency, but addressable scene streaming is not implemented. Use of these unfinished features is recorded rather than presented as completed.
+
+## Gnezdovo Seasons
+
+The scene generator integrates the seasonal materials and exterior lights. Use the in-game snow button or F2 to switch to winter. The twilight button is in photo mode. Turn on rain to thicken the haze. See TASK_STATE.md for verification and remaining visual work.

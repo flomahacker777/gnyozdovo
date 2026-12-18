@@ -1,7 +1,6 @@
-Unity 6000.0.40f1 migration scaffold created independently of Godot.
-Existing OSM map, panorama notes and signed 16-bit DEM retained.
-CC0 FBX modules and photo materials exported from downloaded source assets.
-Runtime walker, WheelCollider car and editor scene generator implemented but uncompiled.
-Unity Editor and valid license absent. APK and lightmaps have not been produced.
-Next step is first licensed editor import, compilation, two-zone visual review and bake.
-Build workflow and five setup steps in README.md.
+Gnezdovo Seasons continues Unity base 635bc4b2e0b551e21301ed5648ded51efca4324f.
+Live panoramas reviewed at Minskaya 13/13A, Mikei and the library frontage.
+Added facade details, twilight lighting, snow cover and road ruts from local photo references.
+No panorama images or reference photos are distributed. See ASSETS.md.
+C# syntax, references, original Android and vehicle files, and ZIP integrity checked.
+Unity rendering, Android performance and APK remain unverified. No build performed.

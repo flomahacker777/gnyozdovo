@@ -4,46 +4,40 @@
   "apk_built": false,
   "zones": [
     {
-      "name": "Минская 13",
+      "name": "Минская 13/13А",
       "coordinates": [
         31.806351,
         54.784691
       ],
       "source": "Yandex panorama observed in previous iteration",
-      "status": "unverified Unity authoring scaffold",
+      "status": "Courtyard facade detail and seasonal rendering wired into generator, visual verification pending",
       "screenshots": 0,
       "comparison_cycles": 0,
       "lightmap_baked": false,
       "props_positions": "estimated",
       "remaining": [
-        "bespoke surveyed roofs",
-        "architecture matching",
-        "photo comparison in Unity",
-        "Android performance",
-        "LOD mesh separation",
-        "addressable chunk scenes"
+        "survey measurements for doors and dormer",
+        "Unity visual review and lightmap bake"
       ]
     },
     {
-      "name": "Библиотека № 3",
+      "name": "Щорса, от «Микея» до библиотеки № 3",
       "coordinates": [
         31.807094,
         54.783034
       ],
       "source": "Yandex panorama observed in previous iteration",
-      "status": "unverified Unity authoring scaffold",
+      "status": "Retail glazing and library lighting and structures authored, visual verification pending",
       "screenshots": 0,
       "comparison_cycles": 0,
       "lightmap_baked": false,
       "props_positions": "estimated",
       "remaining": [
-        "bespoke surveyed roofs",
-        "architecture matching",
-        "photo comparison in Unity",
-        "Android performance",
-        "LOD mesh separation",
-        "addressable chunk scenes"
+        "compare shop lettering, ramp and library approach with live imagery",
+        "Unity visual review and lightmap bake"
       ]
     }
-  ]
+  ],
+  "base_commit": "635bc4b2e0b551e21301ed5648ded51efca4324f",
+  "source_limits": "Live Yandex panoramas and supplied photo references. No new satellite review or address matching for unlocated photos."
 }

@@ -38,3 +38,15 @@ OSM derived data © OpenStreetMap contributors, ODbL 1.0, https://www.openstreet
 Contains modified Copernicus DEM data (2021). © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA, all rights reserved.
 
 No custom facade photos were supplied. Sketchfab download required authentication. No Fab assets were downloaded. No Yandex imagery is included.
+
+## Priority district detail
+
+- DejaVu Sans Bold supplies Cyrillic lettering. The font and full redistribution notice are in Assets/Art/Signs. Source: https://dejavu-fonts.github.io/.
+- The new facade geometry and lettering are authored for this project. The references are the stored observations `yard`, `path`, `mikei` and `library` in district_notes.json. These include locations and viewing angles. No panorama images or tiles are shipped.
+- The storefronts, roof finishes, pavement, fence and heating pipes reuse the Poly Haven CC0 materials and models listed above. The parked vehicles reuse the existing Samara asset.
+
+## Gnezdovo Seasons
+
+- Local photographs supplied in chat guided the treatments of snow, mixed lamp colours, shopfronts and balconies. No photo pixels are included.
+- The snow surface and geometry added in this revision were authored for the project. Its underlying maps reuse the previously credited Poly Haven assets.
+- Yandex Maps panorama review covered Minskaya 13 and 13A, two viewing positions facing Mikei and a northward view towards the library. Coordinates and viewing directions are retained in district_notes.json.

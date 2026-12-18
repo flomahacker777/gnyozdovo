@@ -1,6 +1,6 @@
 using UnityEngine;
 public class Explorer:MonoBehaviour {
- public Camera view; public CharacterController walker; public Samara car; public Light sun; public Material sky;
+ public DistrictSeasons seasons; public Camera view; public CharacterController walker; public Samara car; public Light sun; public Material sky;
  public Transform[] chunks; public string[] addresses; public Vector3[] landmarks;
  Vector2 move,look,stickOrigin;int stick=-1,eye=-1;float yaw,pitch,clock=13,resolution=1,frames,elapsed;int quality=2;bool driving,photo,debug,night,rain,autoQuality=true;float rainLevel;Vector3 photoPos;
  void Start(){Screen.orientation=ScreenOrientation.LandscapeLeft; Application.targetFrameRate=60;ApplyQuality();}
@@ -14,7 +14,10 @@ public class Explorer:MonoBehaviour {
  else if(driving){car.throttle=move.y;car.steer=move.x;car.brake=Input.GetKey(KeyCode.Space);var target=car.transform.position+Vector3.up*1.1f;if(car.cabin){view.transform.position=car.transform.TransformPoint(-.36f,1.16f,-.19f);view.transform.rotation=car.transform.rotation*Quaternion.Euler(pitch,yaw,0);}else{var rot=Quaternion.Euler(pitch+12,car.transform.eulerAngles.y+yaw,0);var dest=target+rot*new Vector3(0,1.2f,-6);if(Physics.Linecast(target,dest,out var hit,1,QueryTriggerInteraction.Ignore))dest=hit.point+hit.normal*.2f;view.transform.SetPositionAndRotation(dest,rot);}}
  else{transform.rotation=Quaternion.Euler(0,yaw,0);walker.Move((transform.TransformDirection(move.x,0,move.y)*(Input.GetKey(KeyCode.LeftShift)?5.6f:2.5f)+Vector3.down*2)*dt);view.transform.SetPositionAndRotation(transform.position+Vector3.up*(1.68f+.018f*Mathf.Sin(Time.time*11)*move.magnitude),Quaternion.Euler(pitch,yaw,0));}
  if(Input.GetKeyDown(KeyCode.C))car.cabin=!car.cabin;
- clock=(clock+dt/120)%24;night=clock<6||clock>20; sun.transform.rotation=Quaternion.Euler((clock-6)*15,140,0);sun.intensity=night?.035f:(rain?.5f:1.05f);RenderSettings.ambientIntensity=night?.08f:.65f;RenderSettings.fogDensity=night?.007f:(rain?.006f:.0018f);Shader.SetGlobalFloat("_Wetness",rain?1:0);
+ if(!photo)clock=(clock+dt/120)%24;
+ night=clock<6||clock>20;
+ if(seasons)seasons.Apply(clock,rain,quality,sun);
+ if(seasons&&Input.GetKeyDown(KeyCode.F2))seasons.ToggleWinter();
  car.Lamps(night); foreach(var c in chunks)if(c)c.gameObject.SetActive(Vector3.Distance(c.position,view.transform.position)<(quality==0?240:440));
  frames++;elapsed+=dt;if(elapsed>3){float fps=frames/elapsed;if(autoQuality&&fps<27&&quality>0){quality--;ApplyQuality();}frames=elapsed=0;}
  }
@@ -25,7 +28,9 @@ public class Explorer:MonoBehaviour {
  if(GUI.Button(new Rect(w-150,115,140,45),new[]{"Low","Medium","High","Ultra"}[quality])){autoQuality=false;quality=(quality+1)%4;ApplyQuality();}
  if(GUI.Button(new Rect(w-150,165,140,45),"Дождь"))rain=!rain;
  if(GUI.Button(new Rect(w-150,215,140,45),"Фото")){photo=!photo;car.body.isKinematic=photo;}
- if(photo){clock=GUI.HorizontalSlider(new Rect(w-270,280,250,25),clock,0,24);if(GUI.Button(new Rect(w-150,315,140,45),"Снимок 4K"))ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(Application.persistentDataPath,"Gnezdovo-"+System.DateTime.Now.Ticks+".png"),Mathf.Max(1,Mathf.CeilToInt(3840f/Screen.width)));}
+ if(seasons&&GUI.Button(new Rect(w-150,265,140,38),seasons.Winter?"Зима ON":"Зима OFF"))seasons.ToggleWinter();
+ if(photo&&GUI.Button(new Rect(w-150,355,140,40),"Сумерки"))clock=18.9f;
+ if(photo){clock=GUI.HorizontalSlider(new Rect(w-270,312,110,25),clock,0,24);if(GUI.Button(new Rect(w-150,315,140,45),"Снимок 4K"))ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(Application.persistentDataPath,"Gnezdovo-"+System.DateTime.Now.Ticks+".png"),Mathf.Max(1,Mathf.CeilToInt(3840f/Screen.width)));}
  GUI.Label(new Rect(15,15,180,30),driving?Mathf.Round(car.body.linearVelocity.magnitude*3.6f)+" км/ч":"Гнёздово");
  if(debug){for(int i=0;i<addresses.Length;i++){var p=view.WorldToScreenPoint(landmarks[i]);if(p.z>0)GUI.Label(new Rect(p.x/s,(Screen.height-p.y)/s,210,25),addresses[i]);}}
  }

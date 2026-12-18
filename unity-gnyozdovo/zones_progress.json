@@ -1,0 +1,49 @@
+{
+  "engine": "Unity 6000.0.40f1 URP 17.0.4",
+  "editor_run": false,
+  "apk_built": false,
+  "zones": [
+    {
+      "name": "Минская 13",
+      "coordinates": [
+        31.806351,
+        54.784691
+      ],
+      "source": "Yandex panorama observed in previous iteration",
+      "status": "unverified Unity authoring scaffold",
+      "screenshots": 0,
+      "comparison_cycles": 0,
+      "lightmap_baked": false,
+      "props_positions": "estimated",
+      "remaining": [
+        "bespoke surveyed roofs",
+        "architecture matching",
+        "photo comparison in Unity",
+        "Android performance",
+        "LOD mesh separation",
+        "addressable chunk scenes"
+      ]
+    },
+    {
+      "name": "Библиотека № 3",
+      "coordinates": [
+        31.807094,
+        54.783034
+      ],
+      "source": "Yandex panorama observed in previous iteration",
+      "status": "unverified Unity authoring scaffold",
+      "screenshots": 0,
+      "comparison_cycles": 0,
+      "lightmap_baked": false,
+      "props_positions": "estimated",
+      "remaining": [
+        "bespoke surveyed roofs",
+        "architecture matching",
+        "photo comparison in Unity",
+        "Android performance",
+        "LOD mesh separation",
+        "addressable chunk scenes"
+      ]
+    }
+  ]
+}

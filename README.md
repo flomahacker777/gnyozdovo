@@ -2,7 +2,7 @@
 
 Прототип 3D-симулятора микрорайона Гнёздово в Смоленске для Android ARM64.
 
-[Скачать версию 1.2.0 для Android (ZIP, 52 МБ)](https://github.com/flomahacker777/gnyozdovo/releases/download/v1.2.0/Gnezdovo-Android.zip)
+[Скачать версию 1.2.0 для Android (ZIP, 52 МБ)](https://raw.githubusercontent.com/flomahacker777/gnyozdovo/main/Gnezdovo-Android.zip)
 
 Распакуйте архив и откройте `Gnezdovo-1.2.apk`. Сборка отладочная. На физическом смартфоне её пока не проверяли.
 

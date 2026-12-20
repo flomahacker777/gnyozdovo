@@ -1,4 +1,5 @@
 extends Node3D
+const Facades=preload("res://systems/facades.gd")
 const District=preload("res://systems/district.gd")
 var mats={}
 var batches={}
@@ -99,6 +100,9 @@ func surface(h):
  if h.n==1 and h.kind=="yes":tone=["bc8962","d6c6a9","a46d58"][int(abs(h.p[0][0]))%3]
  if h.kind=="panel":tone="bdbfba"
  if h.has("tone"):tone=h.tone
+ var profile=Facades.PROFILES.get(h.name,{})
+ tone=profile.get("tone",tone)
+ if profile.get("panel",false):kind=1
  if h.name=="улица Щорса 1":kind=0
  var key=str(kind)+tone
  if not facade_materials.has(key):
@@ -122,16 +126,20 @@ func windows(h,a,b,length,count,height):
  var old=h.name in ["Минская улица 15","улица Щорса 14А"]
  var special=h.name=="Минская улица 13"
  var west="тупик" in h.name or h.name=="Минская улица 21"
+ var courtyard_three=h.name=="1-й Минский тупик 3"
+ var profile=Facades.PROFILES.get(h.name,{})
+ var balcony_palette=profile.get("balconies",[])
  var f=height/h.n
  var spacing=length/count
  var paired=(special or h.name=="Минская улица 13А") and length<15
  if paired:spacing=3.0
- var frame="d9d8cd" if not old else "a4b9bf"
+ var frame=profile.get("frame","d9d8cd" if not old else "a4b9bf")
  close_detail=true
  for j in int(count):
   var o=a+b.x*((j+.5)*spacing+((length-6)*.5 if paired else 0.))
   var entry=(old and b.z.x>.8 and j%6==3) or (h.n>=3 and length>19 and j%5==1 and b.z.x>0) or (h.name=="Минская улица 3" and length>35 and j%5==1)
   var balcony=h.n>=3 and (length>17 or (west and length>6 and length<7.6)) and (j%4==0 or (west and j%4==3)) and not entry and h.name!="Минская улица 3"
+  if profile.get("wide",false) and length>12.5:balcony=j%3==2 and not entry
   if retail:balcony=j%3==1
   var width=min(1.59,spacing*.53)
   for k in int(h.n):
@@ -141,6 +149,10 @@ func windows(h,a,b,length,count,height):
     y=5.59+3.*(k-1)
     frame=["e1decf","bfb4a1","594d42","d3d4c8","dcdedb"][(j*7+k*k)%5]
    if k==0 and entry:
+    if courtyard_three:
+     part(o,b,-.95,1.05,.11,.73,2.1,.21,"59646b")
+     part(o,b,0,.19,.64,2.68,.37,1.51,"888782")
+     part(o,b,0,.06,1.28,2.72,.12,.41,"8f8c82")
     part(o,b,0,1.19,.1,1.64,2.38,.22,"554641")
     part(o,b,0,.09,.75,2,.18,1.56,"8b867b")
     part(o,b,.54,1.07,.24,.048,.29,.05,"cbc6af")
@@ -155,18 +167,28 @@ func windows(h,a,b,length,count,height):
    part(o,b,0,y,.095,width-.07,1.47,.026,pane)
    part(o,b,.17 if special else 0.,y,.125,.065,1.52,.045,frame)
    part(o,b,0,y-.84,.117,width+.25,.074,.32,"dedacf")
+   if h.name=="улица Щорса 14А" and j%4==0 and k==1:
+    part(o,b,0,y+.87,.10,width+.18,.115,.22,"b1a393")
    if not special and (j+k)%3==1:part(o,b,0,y+.34,.13,width,.044,.03,frame)
    if special or old or h.kind=="panel":
     part(o,b,0,y+.845,.084,width+.28,.119,.16,"e2ddcd")
     if (k+j)%4!=0:part(o,b,-width*.34,y,.113,width*(.12+.05*(j%3)),1.42,.012,"b5b1a6")
    if balcony and (west or k>(1 if retail else 0)):
+    var balcony_tone="a3654d" if west else "949d99"
+    if not balcony_palette.is_empty():balcony_tone=balcony_palette[(k+j)%balcony_palette.size()]
+    if retail:balcony_tone=["cabfae","c2c6c7","99958a","758e84"][(k+j)%4]
     part(o,b,0,y-1.29,.57,spacing,.155,1.23,"b4b1a7")
-    part(o,b,0,y-.77,1.12,spacing,1.,.112,"a3654d" if west else (["cabfae","c2c6c7","99958a","758e84"][(k+j)%4] if retail else "949d99"))
+    part(o,b,0,y-.77,1.12,spacing,1.,.112,balcony_tone)
     for s in [-1,1]:part(o,b,s*(spacing-.12)*.5,y-.77,.56,.11,1.,1.12,"afa99c")
-    if west or (k+j)%3:
+    if (courtyard_three and (j+k)%5!=0) or (not courtyard_three and (west or (k+j)%3)):
      part(o,b,0,y+.53,1.1,spacing,1.54,.06,pane)
      for n in 5:part(o,b,(n-2)*(spacing-.08)*.25,y+.53,1.15,.048,1.56,.04,frame)
      part(o,b,0,y+1.32,1.1,spacing,.083,.15,frame)
+     for side in [-1,1]:
+      part(o,b,side*(spacing-.12)*.5,y+.53,.59,.041,1.54,1.05,pane)
+      part(o,b,side*(spacing-.12)*.5,y+1.29,.59,.065,.09,1.05,frame)
+    else:
+     part(o,b,0,y-.23,1.16,spacing,.053,.08,"55544d")
  if old or special or h.name=="Минская улица 13А":
   part(a,b,length*.5,3.54,.2,length+.4,.084,.085,"cca243")
   part(a,b,.12,1.8,.19,.075,3.56,.08,"c79743")
@@ -220,6 +242,7 @@ func house(h):
  var special=h.name=="Минская улица 13"
  var lib=h.kind in ["library","shop","post"]
  var garage=h.kind=="garage"
+ var profile=Facades.PROFILES.get(h.name,{})
  var height=3.12*h.n+.42 if not garage else 2.45
  var walls=SurfaceTool.new()
  walls.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -245,7 +268,7 @@ func house(h):
   if (h.kind=="panel" or h.get("front","")=="mikei") and length<15:count=2
   if h.name=="Минская улица 3" and 4<length and length<6:count=1
   if h.name=="Минская улица 3" and length>26:blank=false
-  if h.get("front","")=="five":blank=true
+  if h.get("front","")=="five" or (profile.get("blank_end",false) and length<13.):blank=true
   if i==h.get("wall_index",-1):
    if h.front=="mikei":
     mikei(a,b,h)
@@ -267,7 +290,7 @@ func house(h):
     left.y=altitude(left)
     right.y=altitude(right)
     segment(left,right,-.052,.154,.83,"777773")
-  box(self,mid-Vector3.UP*.44,Vector3(length,1.87,.18),"824637" if h.name=="1-й Минский тупик 5" else "625f59",b)
+  box(self,mid-Vector3.UP*.44,Vector3(length,1.87,.18),profile.get("base","625f59"),b)
   box(self,mid+Vector3.UP*height,Vector3(length+.22,.24,.42),"733137" if special else "706e68",b)
   if special:
    if i==3:
@@ -304,7 +327,7 @@ func house(h):
    hip(center,axes(Vector3(-.26,0,1)),height,wide,longest.length()*.5,special)
   elif h.n<=2 and not h.has("front") and not garage and not lib:
    for side in [-1,1]:
-    box(self,center+frame*Vector3(0,height+wide*.135,side*wide*.5),Vector3(longest.length()+.84,.2,wide*1.05+.6),"933342" if special or h.name=="Минская улица 13А" else "66524b",frame*Basis(Vector3.RIGHT,side*.26))
+    box(self,center+frame*Vector3(0,height+wide*.135,side*wide*.5),Vector3(longest.length()+.84,.2,wide*1.05+.6),profile.get("roof","66524b"),frame*Basis(Vector3.RIGHT,side*.26))
    box(self,center+Vector3.UP*(height+.73),Vector3(longest.length(),1.55,wide*1.13),"8f6e5f",frame)
   else:box(self,center+Vector3.UP*height,Vector3(longest.length()+.2,.23,wide*2+.25),"656262",frame)
  if h.name=="Минская улица 15":

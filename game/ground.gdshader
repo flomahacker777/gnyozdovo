@@ -4,6 +4,7 @@ shader_type spatial;
 uniform sampler2D indirect:filter_linear_mipmap;
 uniform float snow;
 uniform float energy=1.;
+uniform sampler2D routes : filter_linear_mipmap;
 uniform sampler2D land : filter_linear_mipmap;
 uniform sampler2D grit : repeat_enable, filter_linear_mipmap;
 uniform sampler2D repairs : repeat_enable, filter_linear_mipmap;
@@ -21,6 +22,9 @@ void vertex(){grade=length(NORMAL.xz);p=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;}
 void fragment(){
  vec3 baked=texture(indirect,(p+vec2(680.,320.))/vec2(1024.,768.)).rgb;
  vec3 m=texture(land,(p+vec2(680.,320.))/vec2(1024.,768.)).rgb;
+ vec2 surface_class=texture(routes,(p+vec2(680.,320.))/vec2(1024.,768.)).rg;
+ m.r=surface_class.r;
+ m.b=max(m.b,surface_class.g*.82);
  float n=texture(grit,p*.32).r-.5;
  float w=texture(grit,p*.043).r-.5;
  float a=smoothstep(.22,.75,m.r+.78*n);

@@ -34,7 +34,7 @@ func run():
       edge+=1
     assert(edge==256)
     seams+=edge
- var road=g.data.roads[1][2]
+ var road=g.data.roads.filter(func(r):return r[0]=="улица Щорса")[0][2]
  var crossing=0
  for i in road.size()-1:
   var a=g.point(road[i])

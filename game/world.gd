@@ -1,4 +1,5 @@
 extends Node3D
+const District=preload("res://systems/district.gd")
 var mats={}
 var batches={}
 var cube=BoxMesh.new()
@@ -210,7 +211,12 @@ func storefront(h,a,b,length):
   signboard(o+b*Vector3(x,3.1,1.78),b,"ЧАЙ, КОФЕ" if post else "ПИЦЦА",.007)
 
 func house(h):
- altitude_offset=relief.meta.pads[h.tile]
+ altitude_offset=relief.meta.pads[h.tile] if h.has("pad") else altitude(point(h.p[0]))
+ if h.get("scene","")=="mikei":
+  var shop=preload("res://assets/mikei/store.gd").new()
+  add_child(shop)
+  shop.place(self,h,altitude_offset)
+  return
  var special=h.name=="Минская улица 13"
  var lib=h.kind in ["library","shop","post"]
  var garage=h.kind=="garage"
@@ -404,7 +410,7 @@ func _ready():
  water.shader=load("res://puddle.gdshader")
  glazing.shader=load("res://window.gdshader")
  cube.size=Vector3.ONE
- data=JSON.parse_string(FileAccess.get_file_as_string("res://map.json"))
+ data=District.load_map()
  var notes=JSON.parse_string(FileAccess.get_file_as_string("res://district_notes.json"))
  for h in data.buildings:h.merge(notes.buildings.get(h.name,{}),true)
  add_child(solid)
@@ -413,7 +419,6 @@ func _ready():
  add_child(stairs)
  terrain()
  for id in data.buildings.size():
-  data.buildings[id].tile=id
   house(data.buildings[id])
  courtyard()
  linework(data.boundary)
@@ -422,36 +427,7 @@ func _ready():
  street_details()
  greenery()
  flush()
- var env=Environment.new()
- env.background_mode=Environment.BG_SKY
- env.sky=Sky.new()
- var sky=PanoramaSkyMaterial.new()
- sky.panorama=load("res://clouds.hdr")
- sky.energy_multiplier=.47
- env.sky.sky_material=sky
- env.ambient_light_source=Environment.AMBIENT_SOURCE_SKY
- env.ambient_light_energy=.56
- env.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
- env.fog_enabled=true
- env.fog_sky_affect=.09
- env.fog_aerial_perspective=.19
- env.fog_height=1.1
- env.glow_blend_mode=Environment.GLOW_BLEND_MODE_ADDITIVE
- env.glow_intensity=.21
- env.glow_hdr_threshold=1.18
- env.glow_bloom=.015
- env.glow_strength=.86
- env.fog_density=.0027
- env.fog_light_color=Color("bcc6ca")
- env.tonemap_mode=Environment.TONE_MAPPER_ACES
- get_world_3d().environment=env
- sun.rotation_degrees=Vector3(-47,-55,0)
- sun.light_energy=.39
- sun.light_angular_distance=2.
- sun.light_color=Color("fff1dc")
- sun.shadow_enabled=true
- sun.directional_shadow_max_distance=65
- add_child(sun)
+ preload("res://systems/light.gd").setup(self)
  start()
 
 var player=CharacterBody3D.new()
@@ -769,6 +745,7 @@ func ground_at(x,z):
 var holes={}
 func terrain():
  paving=textured("ground",["land","grit","road","meadow","road_arm","meadow_arm","road_n","meadow_n","repairs"])
+ paving.set_shader_parameter("routes",District.routes(data))
  add_child(relief)
  relief.setup(paving)
  var patch=CylinderMesh.new()

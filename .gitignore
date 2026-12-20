@@ -1,0 +1,9 @@
+.godot/
+*.keystore
+*.jks
+*.pem
+.env
+*.idsig
+*.blend1
+__pycache__/
+build/

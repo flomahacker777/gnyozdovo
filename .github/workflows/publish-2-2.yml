@@ -1,0 +1,22 @@
+name: Attach signed Android build 2.2.0
+on:
+  push:
+    branches: [release-2.2.0]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify and publish locally signed binary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat payload/part-aa payload/part-ab > Gnezdovo-2.2.0-arm64.apk
+          sha256sum -c payload/SHA256SUMS.txt
+          gh release create v2.2.0 --repo "$GITHUB_REPOSITORY" --target 4e50f9f1cc8664c9833d2696b93caa3e67b57858 --title 'Гнёздово 2.2.0 · Географический каркас' --notes-file payload/notes.md Gnezdovo-2.2.0-arm64.apk payload/SHA256SUMS.txt shots/*.png

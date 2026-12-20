@@ -19,4 +19,4 @@ jobs:
           set -euo pipefail
           cat payload/part-aa payload/part-ab > Gnezdovo-2.2.1-arm64.apk
           sha256sum -c payload/SHA256SUMS.txt
-          gh release create v2.2.1 --repo "$GITHUB_REPOSITORY" --target f8a1074 --title 'Гнёздово 2.2.1 · Архитектурный проход' --notes-file payload/notes.md Gnezdovo-2.2.1-arm64.apk payload/SHA256SUMS.txt shots/*.png
+          gh release create v2.2.1 --repo "$GITHUB_REPOSITORY" --target f8a107400a317bb0be5dbe818c6f8b445aee392b --title 'Гнёздово 2.2.1 · Архитектурный проход' --notes-file payload/notes.md Gnezdovo-2.2.1-arm64.apk payload/SHA256SUMS.txt shots/*.png
